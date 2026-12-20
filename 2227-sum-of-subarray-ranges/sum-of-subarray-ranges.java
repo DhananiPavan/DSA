@@ -1,73 +1,17 @@
 class Solution {
     public long subArrayRanges(int[] nums) {
-        return sumMax(nums) - sumMin(nums);
-    }
-
-    long sumMin(int[] nums) {
-        int n = nums.length;
-        int[] left = new int[n];
-        int[] right = new int[n];
-        java.util.Stack<Integer> st = new java.util.Stack<>();
-
-        for (int i = 0; i < n; i++) {
-            while (!st.isEmpty() && nums[st.peek()] > nums[i]) {
-                st.pop();
-            }
-
-            left[i] = st.isEmpty() ? i + 1 : i - st.peek();
-            st.push(i);
-        }
-
-        st.clear();
-
-        for (int i = n - 1; i >= 0; i--) {
-            while (!st.isEmpty() && nums[st.peek()] >= nums[i]) {
-                st.pop();
-            }
-
-            right[i] = st.isEmpty() ? n - i : st.peek() - i;
-            st.push(i);
-        }
-
         long sum = 0;
 
-        for (int i = 0; i < n; i++) {
-            sum += (long) nums[i] * left[i] * right[i];
-        }
+        for (int i = 0; i < nums.length; i++) {
+            int min = nums[i];
+            int max = nums[i];
 
-        return sum;
-    }
+            for (int j = i; j < nums.length; j++) {
+                min = Math.min(min, nums[j]);
+                max = Math.max(max, nums[j]);
 
-    long sumMax(int[] nums) {
-        int n = nums.length;
-        int[] left = new int[n];
-        int[] right = new int[n];
-        java.util.Stack<Integer> st = new java.util.Stack<>();
-
-        for (int i = 0; i < n; i++) {
-            while (!st.isEmpty() && nums[st.peek()] < nums[i]) {
-                st.pop();
+                sum += max - min;
             }
-
-            left[i] = st.isEmpty() ? i + 1 : i - st.peek();
-            st.push(i);
-        }
-
-        st.clear();
-
-        for (int i = n - 1; i >= 0; i--) {
-            while (!st.isEmpty() && nums[st.peek()] <= nums[i]) {
-                st.pop();
-            }
-
-            right[i] = st.isEmpty() ? n - i : st.peek() - i;
-            st.push(i);
-        }
-
-        long sum = 0;
-
-        for (int i = 0; i < n; i++) {
-            sum += (long) nums[i] * left[i] * right[i];
         }
 
         return sum;
