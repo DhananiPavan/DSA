@@ -10,7 +10,6 @@ class Solution {
 
             // }
             min=Math.min(min,a[i]);
-            
             max=Math.max(max,a[i]-min);
         }
         return max;
