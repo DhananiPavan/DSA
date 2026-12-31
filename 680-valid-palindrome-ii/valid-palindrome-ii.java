@@ -4,6 +4,7 @@ class Solution {
      int r= s.length()-1;
      while(l<r){
         if(s.charAt(l)!=s.charAt(r)){
+            //"abcd" l=1,r=3==>bc,
         return (pal(s.substring(l+1,r+1)) ||pal(s.substring(l,r)));
         }
         l++;
