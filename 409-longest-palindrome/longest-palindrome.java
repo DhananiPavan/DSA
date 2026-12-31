@@ -15,16 +15,16 @@ class Solution {
         }
         int maxodd = 0;
         int maxeven = 0;
-        boolean flag=false;
+        boolean flag = false;
         for (int x : freq) {
-            if ((x & 1) == 1 ) {
-                maxodd+=x-1;
-                flag=true;
+            if ((x & 1) == 1) {
+                maxodd += x - 1;
+                flag = true;
             } else {
                 maxeven += x;
             }
         }
-        return flag?maxodd + maxeven+1:maxodd+maxeven;
+        return flag ? maxodd + maxeven + 1 : maxodd + maxeven;
 
     }
 }
